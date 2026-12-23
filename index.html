@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8">
 <title>애국청년 한 끼</title>
-<meta name="description" content="여의도 식당에 밥값을 미리 결제해 두면, 나라 사랑하는 대학생이 든든하게 먹습니다. (예시 화면, 모금 시작 전)">
+<meta name="description" content="여의도 식당에 밥값을 미리 결제해 두면, 나라 사랑하는 대학생이 든든하게 먹습니다.">
 <meta property="og:title" content="애국청년 한 끼">
-<meta property="og:description" content="여의도 식당에 밥값을 미리 결제해 두면, 나라 사랑하는 대학생이 든든하게 먹습니다. (예시 화면, 모금 시작 전)">
+<meta property="og:description" content="여의도 식당에 밥값을 미리 결제해 두면, 나라 사랑하는 대학생이 든든하게 먹습니다.">
 <meta property="og:image" content="https://bluesiten.github.io/hankki/sundaeguk.jpg">
 <meta property="og:url" content="https://bluesiten.github.io/hankki/">
 <meta name="claude:search" content="대학생에게 식당 밥값을 미리 결제해 주는 한국어 기부 앱. 여의도 근처 가상 식당과 메뉴를 골라 결제하면 식권이 쌓이고, 학생은 식권을 받아 식당에서 쓴다. 어두운 바탕에 순대국 뚝배기 사진. 선결제, 밥값 기부, 미리내 식권 앱.">
@@ -54,7 +54,7 @@ section{scroll-margin-top:76px}main{padding-block:32px 40px}.top{display:grid;ga
 <label class="ok"><input type="checkbox" id="student"> 저는 재학 중인 대학생입니다</label></div><div class="grid" id="meals"></div></section>
 <section id="log" hidden><h2>내 기부 기록</h2><div class="sum" id="sum"></div><div id="list"></div></section>
 </main>
-<footer class="wrap soft" style="padding-bottom:130px">사진: <a style="color:inherit" href="https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg">국립국어원, 순댓국</a> (<a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a>, 크기 조정)<br>식당과 식권 수량은 예시이며, 실제 모금은 아직 시작하지 않았습니다.</footer>
+<footer class="wrap soft" style="padding-bottom:130px">사진: <a style="color:inherit" href="https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg">국립국어원, 순댓국</a> (<a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a>, 크기 조정)<br>친구들끼리 보는 장난 페이지입니다. 실제 모금이 아니며 식당과 계좌는 가짜입니다.</footer>
 <div class="bar" id="bar" hidden><div class="wrap"><div><span id="bn"></span><strong id="bt"></strong></div><button class="go" id="open">결제하기</button></div></div>
 <style>
 .ok{display:flex;align-items:center;gap:10px;min-height:44px}input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--red);flex:none}
@@ -73,8 +73,8 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500
 <fieldset><legend>결제 수단</legend><div id="pays" style="display:grid;gap:8px"></div></fieldset>
 <label class="ok"><input type="checkbox" id="agree" required> 주문 내용을 확인했습니다</label>
 <button class="go big" id="paybtn"></button></form>
-<div id="wait" hidden><h2 style="font-size:min(28px,7.4vw);white-space:nowrap">아래 계좌로 이체해 주세요</h2><dl style="text-align:left"><div><dt>은행</dt><dd>하나은행</dd></div><div><dt>계좌번호</dt><dd>등록 전</dd></div><div><dt>예금주</dt><dd>등록 전</dd></div><div><dt>입금자명</dt><dd id="who"></dd></div><div class="tot"><dt>보낼 금액</dt><dd id="amt"></dd></div></dl><p class="soft">계좌 등록 전이라 아직 이체할 수 없습니다.<br>아래 버튼을 누르면 다음으로 넘어갑니다.</p><button type="button" class="go big" id="sent">이체했어요</button><button type="button" class="line" id="prev">이전으로</button></div>
-<div id="done" hidden><h2>기부 접수 완료</h2><p id="dm"></p><button class="go big" id="fin">확인</button></div>
+<div id="wait" hidden><h2 style="font-size:min(28px,7.4vw);white-space:nowrap">아래 계좌로 이체해 주세요</h2><dl style="text-align:left"><div><dt>은행</dt><dd>하나은행</dd></div><div><dt>계좌번호</dt><dd>000-000000-00000</dd></div><div><dt>예금주</dt><dd>이정환</dd></div><div><dt>입금자명</dt><dd id="who"></dd></div><div class="tot"><dt>보낼 금액</dt><dd id="amt"></dd></div></dl><button type="button" class="go big" id="sent">이체했어요</button><button type="button" class="line" id="prev">이전으로</button></div>
+<div id="done" hidden><h2 style="font-size:min(52px,13vw)">속았지?</h2><p id="dm" style="font-size:20px;font-weight:700"></p><p>계좌도 식당도 다 가짜입니다. 돈은 보내지 마세요.</p><button class="go big" id="fin">정환이한테 순대국 사러 가기</button></div>
 </dialog>
 <script>
 {
@@ -121,10 +121,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
 $('student').onchange=draw;$('cta').onclick=()=>{tab='give';if(!count())cart['0-0']=1;draw();checkout()};$('open').onclick=checkout;$('fin').onclick=()=>$('dlg').close();$('close').onclick=()=>{$('dlg').close();$('give').scrollIntoView()};
 $('form').onsubmit=e=>{e.preventDefault();if(!count())return;$('who').textContent=$('donor').value.trim()||'익명';$('amt').textContent=won(total());show('wait')};
 $('prev').onclick=()=>show('form');
-$('sent').onclick=()=>{if(!count())return;
- const it=items(),n=count(),s=total();it.forEach(([i,q])=>D.left[i]+=q);
- D.log.unshift({items:it,sum:s,at:Date.now(),pay:document.querySelector('[name=pay]:checked').value,from:$('donor').value.trim()||'익명',note:$('note').value.trim()});
- save();cart={};$('agree').checked=false;$('note').value='';$('dm').textContent=`${n}끼, ${won(s)}이 학생 식권으로 올라갔습니다.`;show('done');draw()};
+$('sent').onclick=()=>{const n=$('donor').value.trim();$('dm').textContent=(n?n+'님, ':'')+'오늘 순대국은 당신이 삽니다.';cart={};$('agree').checked=false;$('note').value='';show('done');draw()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({cart,tab,kind,open:$('dlg').open&&!$('form').hidden,f:[$('donor').value,$('note').value,$('student').checked]}));
 const start=d=>{if(d?.cart){cart=d.cart;tab=d.tab;kind=d.kind;[$('donor').value,$('note').value,$('student').checked]=d.f}draw();if(d?.open)checkout()};
 h?.ready?h.ready(start):start(h?.data);
