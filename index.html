@@ -54,17 +54,17 @@ section{scroll-margin-top:76px}main{padding-block:32px 40px}.top{display:grid;ga
 <label class="ok"><input type="checkbox" id="student"> 저는 재학 중인 대학생입니다</label></div><div class="grid" id="meals"></div></section>
 <section id="log" hidden><h2>내 기부 기록</h2><div class="sum" id="sum"></div><div id="list"></div></section>
 </main>
-<footer class="wrap soft" style="padding-bottom:130px">사진: <a style="color:inherit" href="https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg">국립국어원, 순댓국</a> (<a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a>, 크기 조정)<br>친구들끼리 보는 장난 페이지입니다. 실제 모금이 아니며 식당과 계좌는 가짜입니다.</footer>
+<footer class="wrap soft" style="padding-bottom:130px">사진: <a style="color:inherit" href="https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg">국립국어원, 순댓국</a> (<a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a>, 크기 조정)<br>친구들끼리 보는 장난 페이지입니다. 실제 모금이 아니며 식당도 가짜입니다.</footer>
 <div class="bar" id="bar" hidden><div class="wrap"><div><span id="bn"></span><strong id="bt"></strong></div><button class="go" id="open">결제하기</button></div></div>
 <style>
 .ok{display:flex;align-items:center;gap:10px;min-height:44px}input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--red);flex:none}
 dialog{border:0;padding:0;width:min(480px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--panel);color:var(--ink)}dialog::backdrop{background:#0009}
 @media(min-width:620px){dialog{margin:auto;border-radius:18px}}
-dialog form,#wait,#done{padding:22px;display:grid;gap:16px}.head{display:flex;justify-content:space-between;align-items:center}
+dialog form,#done{padding:22px;display:grid;gap:16px}.head{display:flex;justify-content:space-between;align-items:center}
 dl{margin:0;display:grid;gap:6px}dl div{display:flex;justify-content:space-between;gap:12px}dd{margin:0;white-space:nowrap}.tot{border-top:2px solid var(--ink);padding-top:8px;font-size:20px;font-weight:700}
 .f{display:grid;gap:4px;font-weight:500}.f input{height:48px;width:100%;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
 fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500;padding:0 0 6px}.pay{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}.pay:has(:checked){border:2px solid var(--red);padding:9px 11px}
-.big{min-height:54px;font-size:18px}#wait,#done{text-align:center;padding-block:44px}
+.big{min-height:54px;font-size:18px}#done{text-align:center;padding-block:44px}
 </style>
 <dialog id="dlg" aria-label="결제">
 <form id="form"><div class="head"><h2>기부하기</h2><button type="button" class="line" id="close">다른 메뉴 고르기</button></div><dl id="lines"></dl>
@@ -73,8 +73,7 @@ fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500
 <fieldset><legend>결제 수단</legend><div id="pays" style="display:grid;gap:8px"></div></fieldset>
 <label class="ok"><input type="checkbox" id="agree" required> 주문 내용을 확인했습니다</label>
 <button class="go big" id="paybtn"></button></form>
-<div id="wait" hidden><h2 style="font-size:min(28px,7.4vw);white-space:nowrap">아래 계좌로 이체해 주세요</h2><dl style="text-align:left"><div><dt>은행</dt><dd>하나은행</dd></div><div><dt>계좌번호</dt><dd>000-000000-00000</dd></div><div><dt>예금주</dt><dd>이정환</dd></div><div><dt>입금자명</dt><dd id="who"></dd></div><div class="tot"><dt>보낼 금액</dt><dd id="amt"></dd></div></dl><button type="button" class="go big" id="sent">이체했어요</button><button type="button" class="line" id="prev">이전으로</button></div>
-<div id="done" hidden><h2 style="font-size:min(52px,13vw)">속았지?</h2><p id="dm" style="font-size:20px;font-weight:700"></p><p>계좌도 식당도 다 가짜입니다. 돈은 보내지 마세요.</p><button class="go big" id="fin">정환이한테 순대국 사러 가기</button></div>
+<div id="done" hidden><h2 style="font-size:min(52px,13vw)">힝 속았지?</h2><p id="dm" style="font-size:20px;font-weight:700"></p><p>기부도 식당도 다 가짜입니다. 돈은 나가지 않았습니다.</p><button class="go big" id="fin">정환이한테 순대국 사러 가기</button></div>
 </dialog>
 <script>
 {
@@ -107,7 +106,7 @@ function draw(){
 }
 function tick(){const c=$('clock');if(!D.t)return;const s=Math.ceil((D.t.end-Date.now())/1000);if(s<=0)return draw();if(c)c.textContent=Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초'}
 setInterval(tick,1000);
-function show(p){$('form').hidden=p!=='form';$('wait').hidden=p!=='wait';$('done').hidden=p!=='done'}
+function show(p){$('form').hidden=p!=='form';$('done').hidden=p!=='done'}
 function lines(){$('lines').innerHTML=items().map(([i,q])=>`<div class="item"><dt><b>${by(i).n}</b><br><span class="soft">${by(i).s}, ${won(by(i).p)}</span></dt><dd class="step"><button type="button" data-q="-1" data-id="${i}" id="lm${i}" aria-label="${by(i).n} 빼기" ${count()>1?'':'disabled'}>−</button><b>${q}</b><button type="button" data-q="1" data-id="${i}" id="lp${i}" aria-label="${by(i).n} 더하기">+</button></dd></div>`).join('')+`<div class="tot"><dt>합계</dt><dd>${won(total())}</dd></div>`;$('paybtn').textContent=won(total())+' 결제하기'}
 function checkout(){if(!count())return;lines();show('form');if(!$('dlg').open)$('dlg').showModal()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -119,9 +118,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(d.off){const x=D.log[d.off];if(!x.off&&x.items.every(([i,q])=>D.left[i]>=q)){x.items.forEach(([i,q])=>D.left[i]-=q);x.off=1;save()}draw()}
 });
 $('student').onchange=draw;$('cta').onclick=()=>{tab='give';if(!count())cart['0-0']=1;draw();checkout()};$('open').onclick=checkout;$('fin').onclick=()=>$('dlg').close();$('close').onclick=()=>{$('dlg').close();$('give').scrollIntoView()};
-$('form').onsubmit=e=>{e.preventDefault();if(!count())return;$('who').textContent=$('donor').value.trim()||'익명';$('amt').textContent=won(total());show('wait')};
-$('prev').onclick=()=>show('form');
-$('sent').onclick=()=>{const n=$('donor').value.trim();$('dm').textContent=(n?n+'님, ':'')+'오늘 순대국은 당신이 삽니다.';cart={};$('agree').checked=false;$('note').value='';show('done');draw()};
+$('form').onsubmit=e=>{e.preventDefault();if(!count())return;const n=$('donor').value.trim();$('dm').textContent=(n?n+'님, ':'')+'오늘 순대국은 당신이 삽니다.';cart={};$('agree').checked=false;$('note').value='';show('done');draw()};
 const h=window.claude?.hot;h?.snapshot?.(()=>({cart,tab,kind,open:$('dlg').open&&!$('form').hidden,f:[$('donor').value,$('note').value,$('student').checked]}));
 const start=d=>{if(d?.cart){cart=d.cart;tab=d.tab;kind=d.kind;[$('donor').value,$('note').value,$('student').checked]=d.f}draw();if(d?.open)checkout()};
 h?.ready?h.ready(start):start(h?.data);
