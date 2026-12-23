@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>애국청년 한 끼</title>
+<meta name="description" content="여의도 식당에 밥값을 미리 결제해 두면, 나라 사랑하는 대학생이 든든하게 먹습니다. (예시 화면, 모금 시작 전)">
+<meta property="og:title" content="애국청년 한 끼">
+<meta property="og:description" content="여의도 식당에 밥값을 미리 결제해 두면, 나라 사랑하는 대학생이 든든하게 먹습니다. (예시 화면, 모금 시작 전)">
+<meta property="og:image" content="https://bluesiten.github.io/hankki/sundaeguk.jpg">
+<meta property="og:url" content="https://bluesiten.github.io/hankki/">
+<meta name="claude:search" content="대학생에게 식당 밥값을 미리 결제해 주는 한국어 기부 앱. 여의도 근처 가상 식당과 메뉴를 골라 결제하면 식권이 쌓이고, 학생은 식권을 받아 식당에서 쓴다. 어두운 바탕에 순대국 뚝배기 사진. 선결제, 밥값 기부, 미리내 식권 앱.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#120c0a);--ink:light-dark(#211512,#f7eeea);--soft:light-dark(#6b5a54,#c4b1aa);--line:light-dark(#e6dcd8,#43302a);--panel:light-dark(#fff,#1f1411);--blue:#241512;--red:#cf2436}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo",sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+h1,h2{font-family:"Black Han Sans","Apple SD Gothic Neo",sans-serif;font-weight:400;line-height:1.1;margin:0}
+h2{font-size:28px}h3{font-size:19px;margin:0;line-height:1.3}p{margin:0}
+button,input{font:inherit;color:inherit}button{min-height:44px;border:0;border-radius:10px;cursor:pointer;padding:8px 16px;background:none;touch-action:manipulation}
+button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid #f0a020;outline-offset:2px}
+.go{background:var(--red);color:#fff;font-weight:700}.line{border:1px solid var(--line)}
+.soft{color:var(--soft);font-size:14px}.wrap{max-width:1080px;margin:auto;padding-inline:max(16px,4vw)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:#120c0a;color:#fff}
+.hero{position:relative;height:clamp(500px,62vw,640px);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(#120c0a00 35%,#120c0ad9 78%,#120c0a)}
+.hero .wrap{position:absolute;inset:auto 0 0;z-index:1;padding-bottom:28px}
+.hero .wrap{text-align:center}.hero h1{font-size:min(11.5vw,72px);white-space:nowrap}.hero p{margin:10px auto 0;font-size:min(17px,4.5vw)}
+.hero .go{display:block;width:min(100%,360px);min-height:62px;margin:20px auto 0;font-size:22px;border-radius:14px}
+</style>
+<header>
+<div class="hero"><img src="sundaeguk.jpg" alt="다진 양념과 들깨를 올린 뚝배기 순대국"><div class="wrap"><h1>애국청년 한 끼</h1><p>여의도 식당에 밥값을 미리 결제해 두면,<br>나라 사랑하는 대학생이 든든하게 먹습니다.</p><button class="go" id="cta">기부하기</button></div></div></header>
+<style>
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex}nav button{flex:1;border-radius:0;padding:12px 4px;font-weight:700;color:var(--soft);border-bottom:4px solid transparent}
+nav button[aria-current=page]{color:var(--ink);border-color:var(--red)}
+section{scroll-margin-top:76px}main{padding-block:32px 40px}.top{display:grid;gap:12px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips button{border:1px solid var(--line);border-radius:22px}.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:18px}
+.shop{border:1px solid var(--line);border-radius:18px;background:var(--panel);padding:20px 20px 8px}.shop h3{font-size:22px}.item:last-child{border:0}
+.item{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.step{display:flex;align-items:center;gap:4px}.step button{width:44px;padding:0;border:1px solid var(--line);font-size:20px}.step b{min-width:28px;text-align:center}
+.bar{position:fixed;inset:auto 0 0;background:var(--blue);color:#fff;padding:12px 0 max(12px,env(safe-area-inset-bottom));z-index:3}.bar .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px}.bar strong{font-size:21px;display:block;line-height:1.2}
+.ticket{background:var(--blue);color:#fff;border-radius:16px;padding:22px;margin-bottom:28px;max-width:480px}.ticket .code{font-size:40px;font-weight:700;letter-spacing:.08em;border-block:2px dashed #ffffff80;margin:14px 0;padding:8px 0;text-align:center}.ticket div{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.ticket .line{border-color:#fff}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.sum b{display:block;font-size:clamp(20px,5vw,34px);line-height:1.2}
+</style>
+<nav><div class="wrap"><button data-tab="give">기부하기</button><button data-tab="eat">식권 받기</button><button data-tab="log">내 기록</button></div></nav>
+<main class="wrap">
+<section id="give"><div class="top"><h2>어느 식당에서 살까요?</h2><div class="chips" id="chips"></div></div><div class="grid" id="shops"></div></section>
+<section id="eat" hidden><div id="ticket"></div><div class="top"><h2>대학생 식권 받기</h2><p class="soft">한 번에 한 장씩, 받은 뒤 30분 안에 식당에서 보여 주세요.</p>
+<label class="ok"><input type="checkbox" id="student"> 저는 재학 중인 대학생입니다</label></div><div class="grid" id="meals"></div></section>
+<section id="log" hidden><h2>내 기부 기록</h2><div class="sum" id="sum"></div><div id="list"></div></section>
+</main>
+<footer class="wrap soft" style="padding-bottom:130px">사진: <a style="color:inherit" href="https://commons.wikimedia.org/wiki/File:Sundae-guk.jpg">국립국어원, 순댓국</a> (<a style="color:inherit" href="https://creativecommons.org/licenses/by-sa/2.0/kr/">CC BY-SA 2.0 KR</a>, 크기 조정)<br>식당과 식권 수량은 예시이며, 실제 모금은 아직 시작하지 않았습니다.</footer>
+<div class="bar" id="bar" hidden><div class="wrap"><div><span id="bn"></span><strong id="bt"></strong></div><button class="go" id="open">결제하기</button></div></div>
+<style>
+.ok{display:flex;align-items:center;gap:10px;min-height:44px}input[type=checkbox],input[type=radio]{width:22px;height:22px;accent-color:var(--red);flex:none}
+dialog{border:0;padding:0;width:min(480px,100%);max-width:100%;max-height:92dvh;margin:auto auto 0;border-radius:18px 18px 0 0;background:var(--panel);color:var(--ink)}dialog::backdrop{background:#0009}
+@media(min-width:620px){dialog{margin:auto;border-radius:18px}}
+dialog form,#wait,#done{padding:22px;display:grid;gap:16px}.head{display:flex;justify-content:space-between;align-items:center}
+dl{margin:0;display:grid;gap:6px}dl div{display:flex;justify-content:space-between;gap:12px}dd{margin:0;white-space:nowrap}.tot{border-top:2px solid var(--ink);padding-top:8px;font-size:20px;font-weight:700}
+.f{display:grid;gap:4px;font-weight:500}.f input{height:48px;width:100%;border:1px solid var(--line);border-radius:10px;padding:0 12px;background:var(--bg);font-size:16px}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:500;padding:0 0 6px}.pay{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:48px}.pay:has(:checked){border:2px solid var(--red);padding:9px 11px}
+.big{min-height:54px;font-size:18px}#wait,#done{text-align:center;padding-block:44px}
+</style>
+<dialog id="dlg" aria-label="결제">
+<form id="form"><div class="head"><h2>결제</h2><button type="button" class="line" id="close">닫기</button></div><dl id="lines"></dl>
+<label class="f">보내는 이름<input id="donor" maxlength="20" placeholder="비워 두면 익명"></label>
+<label class="f">학생에게 한마디<input id="note" maxlength="60" placeholder="든든히 먹고 힘내세요"></label>
+<fieldset><legend>결제 수단</legend><div id="pays" style="display:grid;gap:8px"></div></fieldset>
+<label class="ok"><input type="checkbox" id="agree" required> 주문 내용을 확인했습니다</label>
+<button class="go big" id="paybtn"></button></form>
+<div id="wait" hidden><h2 style="font-size:min(28px,7.4vw);white-space:nowrap">아래 계좌로 이체해 주세요</h2><dl style="text-align:left"><div><dt>은행</dt><dd>하나은행</dd></div><div><dt>계좌번호</dt><dd>등록 전</dd></div><div><dt>예금주</dt><dd>등록 전</dd></div><div><dt>입금자명</dt><dd id="who"></dd></div><div class="tot"><dt>보낼 금액</dt><dd id="amt"></dd></div></dl><p class="soft">계좌 등록 전이라 아직 이체할 수 없습니다.<br>아래 버튼을 누르면 다음으로 넘어갑니다.</p><button type="button" class="go big" id="sent">이체했어요</button><button type="button" class="line" id="prev">이전으로</button></div>
+<div id="done" hidden><h2>기부 접수 완료</h2><p id="dm"></p><button class="go big" id="fin">확인</button></div>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i),won=n=>n.toLocaleString('ko-KR')+'원',esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S=[
+{n:'든든순대국',k:'국밥',a:'여의도역 쪽',m:[['순대국밥',10000,6],['특순대국밥',13000,2]]},
+{n:'새벽가마 국밥',k:'국밥',a:'국회의사당역 쪽',m:[['돼지국밥',10000,4],['소머리국밥',13000,0]]},
+{n:'한강백반',k:'백반',a:'여의나루역 쪽',m:[['제육백반',11000,5],['김치찌개',10000,3]]},
+{n:'마포다리 분식',k:'분식',a:'샛강역 쪽',m:[['김밥과 라면',8500,7],['돈가스',11000,1]]}];
+const M=S.flatMap((s,i)=>s.m.map((m,j)=>({id:i+'-'+j,s:s.n,n:m[0],p:m[1],c:m[2]}))),by=id=>M.find(m=>m.id===id);
+const P=['계좌이체'];$('pays').innerHTML=P.map((p,i)=>`<label class="pay"><input type="radio" name="pay" id="pay${i}" value="${p}" ${i?'':'checked'}>${p}</label>`).join('');
+let D={left:Object.fromEntries(M.map(m=>[m.id,m.c])),log:[],t:null,used:0},cart={},tab='give',kind='전체';
+try{const v=JSON.parse(localStorage.getItem('hankki1'));if(v&&v.left)D=v}catch{}
+const save=()=>{try{localStorage.setItem('hankki1',JSON.stringify(D))}catch{}};
+const items=()=>Object.entries(cart).filter(x=>x[1]>0),total=()=>items().reduce((a,[i,q])=>a+by(i).p*q,0),count=()=>items().reduce((a,x)=>a+x[1],0);
+function expire(){if(D.t&&D.t.end<=Date.now()){D.left[D.t.id]++;D.t=null;save();return true}}
+function draw(){
+ expire();
+ for(const t of['give','eat','log'])$(t).hidden=t!==tab;
+ document.querySelectorAll('nav button').forEach(b=>b.dataset.tab===tab?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+ $('chips').innerHTML=['전체','국밥','백반','분식'].map(k=>`<button data-kind="${k}" aria-pressed="${k===kind}">${k}</button>`).join('');
+ const shop=(f,g)=>S.map((s,i)=>g&&kind!=='전체'&&s.k!==kind?'':`<article class="shop"><h3>${s.n}</h3><p class="soft">${s.a}</p>${M.filter(m=>m.id[0]==i).map(f).join('')}</article>`).join('');
+ $('shops').innerHTML=shop(m=>`<div class="item"><div><b>${m.n}</b><br>${won(m.p)} <span class="soft">남은 식권 ${D.left[m.id]}장</span></div><div class="step"><button data-q="-1" data-id="${m.id}" id="m${m.id}" aria-label="${m.n} 빼기" ${cart[m.id]?'':'disabled'}>−</button><b>${cart[m.id]||0}</b><button data-q="1" data-id="${m.id}" id="p${m.id}" aria-label="${m.n} 더하기">+</button></div></div>`,1);
+ $('meals').innerHTML=shop(m=>{const l=D.left[m.id];return`<div class="item"><div><b>${m.n}</b><br><span class="soft">${l?l+'장 남음':'기부를 기다리는 중'}</span></div><button class="go" data-get="${m.id}" ${l&&!D.t&&$('student').checked?'':'disabled'}>받기</button></div>`});
+ const t=D.t;$('ticket').innerHTML=t?`<div class="ticket" style="display:block"><h3>${by(t.id).s}</h3><p>${by(t.id).n} 1인분</p><p class="code">${t.code}</p><p>남은 시간 <b id="clock"></b></p>${t.note?`<p>“${esc(t.note)}” ${esc(t.from)}</p>`:''}<div><button class="go" data-use>식당에서 사용 완료</button><button class="line" data-back>식권 돌려놓기</button></div></div>`:'';
+ const ok=D.log.filter(x=>!x.off);
+ $('sum').innerHTML=[[won(ok.reduce((a,x)=>a+x.sum,0)),'기부한 금액'],[ok.reduce((a,x)=>a+x.items.reduce((b,y)=>b+y[1],0),0)+'끼','보낸 식사'],[D.used+'끼','내가 쓴 식권']].map(([a,b])=>`<div><b>${a}</b><span class="soft">${b}</span></div>`).join('');
+ $('list').innerHTML=D.log.map((x,i)=>`<div class="item"><div><b>${x.items.map(([id,q])=>by(id).n+' '+q).join(', ')}</b><br>${won(x.sum)} <span class="soft">${x.pay}, ${new Date(x.at).toLocaleString('ko-KR',{month:'long',day:'numeric',hour:'numeric',minute:'2-digit'})}</span></div>${x.off?'<span class="soft">취소됨</span>':`<button class="line" data-off="${i}" ${x.items.every(([id,q])=>D.left[id]>=q)?'':'disabled'}>결제 취소</button>`}</div>`).join('')||'<p>아직 기부한 기록이 없습니다. 첫 한 끼를 보내 보세요.</p>';
+ $('bar').hidden=tab!=='give'||!count();$('bn').textContent=count()+'끼 선택';$('bt').textContent=won(total());tick();
+}
+function tick(){const c=$('clock');if(!D.t)return;const s=Math.ceil((D.t.end-Date.now())/1000);if(s<=0)return draw();if(c)c.textContent=Math.floor(s/60)+'분 '+String(s%60).padStart(2,'0')+'초'}
+setInterval(tick,1000);
+function show(p){$('form').hidden=p!=='form';$('wait').hidden=p!=='wait';$('done').hidden=p!=='done'}
+function checkout(){if(!count())return;$('lines').innerHTML=items().map(([i,q])=>`<div><dt>${by(i).s} ${by(i).n} × ${q}</dt><dd>${won(by(i).p*q)}</dd></div>`).join('')+`<div class="tot"><dt>합계</dt><dd>${won(total())}</dd></div>`;$('paybtn').textContent=won(total())+' 결제하기';show('form');if(!$('dlg').open)$('dlg').showModal()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.tab){tab=d.tab;draw()}else if(d.kind){kind=d.kind;draw()}
+ else if(d.q){const id=d.id;cart[id]=Math.min(50,Math.max(0,(cart[id]||0)+ +d.q));const f=b.id;draw();$(f)?.focus()}
+ else if(d.get){if(expire()||D.t||!D.left[d.get])return draw();const m=D.log.find(x=>!x.off&&x.note&&x.items.some(y=>y[0]===d.get));D.left[d.get]--;D.t={id:d.get,code:String(Math.floor(1e5+Math.random()*9e5)),end:Date.now()+18e5,note:m?.note||'',from:m?.from||''};save();draw();scrollTo(0,$('ticket').getBoundingClientRect().top+scrollY-80)}
+ else if('use'in d){if(!expire()){D.t=null;D.used++;save()}draw()}
+ else if('back'in d){if(!expire()){D.left[D.t.id]++;D.t=null;save()}draw()}
+ else if(d.off){const x=D.log[d.off];if(!x.off&&x.items.every(([i,q])=>D.left[i]>=q)){x.items.forEach(([i,q])=>D.left[i]-=q);x.off=1;save()}draw()}
+});
+$('student').onchange=draw;$('cta').onclick=()=>{tab='give';draw();$('give').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};$('open').onclick=checkout;$('close').onclick=$('fin').onclick=()=>$('dlg').close();
+$('form').onsubmit=e=>{e.preventDefault();if(!count())return;$('who').textContent=$('donor').value.trim()||'익명';$('amt').textContent=won(total());show('wait')};
+$('prev').onclick=()=>show('form');
+$('sent').onclick=()=>{if(!count())return;
+ const it=items(),n=count(),s=total();it.forEach(([i,q])=>D.left[i]+=q);
+ D.log.unshift({items:it,sum:s,at:Date.now(),pay:document.querySelector('[name=pay]:checked').value,from:$('donor').value.trim()||'익명',note:$('note').value.trim()});
+ save();cart={};$('agree').checked=false;$('note').value='';$('dm').textContent=`${n}끼, ${won(s)}이 학생 식권으로 올라갔습니다.`;show('done');draw()};
+const h=window.claude?.hot;h?.snapshot?.(()=>({cart,tab,kind,open:$('dlg').open&&!$('form').hidden,f:[$('donor').value,$('note').value,$('student').checked]}));
+const start=d=>{if(d?.cart){cart=d.cart;tab=d.tab;kind=d.kind;[$('donor').value,$('note').value,$('student').checked]=d.f}draw();if(d?.open)checkout()};
+h?.ready?h.ready(start):start(h?.data);
+}
+</script></body></html>
